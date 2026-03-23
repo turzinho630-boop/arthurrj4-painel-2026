@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ARTHURRJ4 - Painel External</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f1115;
+            --card-bg: #1a1d24;
+            --border-color: #2a2f3a;
+            --text-primary: #ffffff;
+            --text-secondary: #bfc3cc;
+            --accent-white: #e5e5e5;
+            --toggle-off: #2a2f3a;
+            --magenta-neon: #ff00ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background: radial-gradient(circle at center, #1a1d24 0%, #0f1115 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: var(--text-primary);
+        }
+
+        /* Partículas Animadas */
+        #particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            width: 2px;
+            height: 15px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        /* Card Principal */
+        #panel {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 360px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Topo */
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            background: #ffffff;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 14px;
+            font-weight: 700;
+            font-size: 24px;
+            color: #000000;
+        }
+
+        .header-info h1 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .header-info p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Funções (Toggles) */
+        .functions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .function-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .function-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* Switch Estilo iOS */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider-toggle {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--toggle-off);
+            transition: .3s;
+            border-radius: 24px;
+        }
+
+        .slider-toggle:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider-toggle {
+            background-color: #ffffff;
+        }
+
+        input:checked + .slider-toggle:before {
+            transform: translateX(20px);
+            background-color: #000000;
+        }
+
+        /* Slider FOV */
+        .slider-container {
+            margin-bottom: 28px;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .slider-value {
+            color: var(--text-secondary);
+        }
+
+        .range-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: var(--toggle-off);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #ffffff;
+            cursor: pointer;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .range-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: #ffffff;
+            cursor: pointer;
+            border-radius: 50%;
+            border: none;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Seletor de Mira */
+        .selector-container {
+            margin-bottom: 28px;
+        }
+
+        .selector-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .selector-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+
+        .selector-btn {
+            background: var(--toggle-off);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .selector-btn:active {
+            background: var(--border-color);
+        }
+
+        .selector-btn.active {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+        }
+
+        /* Botão Principal */
+        .inject-btn {
+            width: 100%;
+            height: 56px;
+            background: #ffffff;
+            color: #000000;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .inject-btn:active {
+            transform: scale(0.98);
+        }
+
+        .inject-btn:hover {
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .inject-btn.loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Rodapé */
+        .footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 10px;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+            opacity: 0.6;
+        }
+
+        /* Overlay de Injeção */
+        #inject-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        #inject-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .inject-ov-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 0, 255, 0.1);
+            border-top: 4px solid var(--magenta-neon);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        .inject-ov-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-container"></div>
+
+    <!-- PAINEL PRINCIPAL -->
+    <div id="panel">
+        <div class="header">
+            <div class="avatar">A</div>
+            <div class="header-info">
+                <h1>arthurrj4</h1>
+                <p>Painel External | Versão Mobile</p>
+            </div>
+        </div>
+
+        <div class="functions-list">
+            <div class="function-item">
+                <span class="function-name">Aimbot legit</span>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider-toggle"></span>
+                </label>
+            </div>
+            <div class="function-item">
+                <span class="function-name">Precisão Full</span>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider-toggle"></span>
+                </label>
+            </div>
+            <div class="function-item">
+                <span class="function-name">Hs 100%</span>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider-toggle"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="slider-container">
+            <div class="slider-header">
+                <span>FOV</span>
+                <span class="slider-value" id="fov-val">100%</span>
+            </div>
+            <input type="range" min="0" max="100" value="100" class="range-slider" id="fov-slider">
+        </div>
+
+        <!-- SELETOR DE MIRA COM OPÇÕES -->
+        <div class="selector-container">
+            <label class="selector-label">Ponto de Mira</label>
+            <div class="selector-options">
+                <button class="selector-btn active" data-target="cabeca">CABEÇA</button>
+                <button class="selector-btn" data-target="pescoco">PESCOÇO</button>
+                <button class="selector-btn" data-target="peito">PEITO</button>
+            </div>
+        </div>
+
+        <button class="inject-btn" id="btn-inject">
+            INJETAR FUNÇÕES NO JOGO
+        </button>
+
+        <div class="footer">
+            © ARTHURRJ4
+        </div>
+    </div>
+
+    <!-- OVERLAY INJETANDO -->
+    <div id="inject-overlay">
+        <div class="inject-ov-spinner"></div>
+        <div class="inject-ov-text">Abrindo jogo...</div>
+    </div>
+
+    <script>
+        // ========== CONFIGURAÇÕES SENSIPRO (INJETADAS) ==========
+        const sensiProConfig = {
+            sensipro_enabled: true,
+            professional_sensitivity_adjustment: true,
+            sensitivity_range: "30-100",
+            adaptive_sensitivity: true,
+            sensitivity_boost_on_zoom: true,
+            customizable_profiles: true,
+            profile_switch_interval: 10
+        };
+
+        // ========== SISTEMA DE PARTÍCULAS ==========
+        const container = document.getElementById('particles-container');
+        const particleCount = 30;
+
+        for (let i = 0; i < particleCount; i++) {
+            createParticle();
+        }
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            const startX = Math.random() * window.innerWidth;
+            const duration = 2 + Math.random() * 3;
+            const delay = Math.random() * 5;
+            const opacity = 0.1 + Math.random() * 0.3;
+
+            particle.style.left = `${startX}px`;
+            particle.style.top = `-20px`;
+            particle.style.animationDuration = `${duration}s`;
+            particle.style.animationDelay = `${delay}s`;
+            particle.style.opacity = opacity;
+
+            container.appendChild(particle);
+
+            particle.addEventListener('animationiteration', () => {
+                particle.style.left = `${Math.random() * window.innerWidth}px`;
+            });
+        }
+
+        // ========== CONTROLE DE FOV ==========
+        const fovSlider = document.getElementById('fov-slider');
+        const fovVal = document.getElementById('fov-val');
+
+        fovSlider.addEventListener('input', (e) => {
+            fovVal.textContent = `${e.target.value}%`;
+        });
+
+        // ========== SELETOR DE MIRA ==========
+        let selectedTarget = 'cabeca';
+        const selectorBtns = document.querySelectorAll('.selector-btn');
+
+        selectorBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectorBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedTarget = btn.dataset.target;
+            });
+        });
+
+        // ========== INJETAR SISTEMA ==========
+        function injectGame() {
+            const btn = document.getElementById("btn-inject");
+            const overlay = document.getElementById("inject-overlay");
+
+            // Executar injeção de configurações SensiPro
+            injectSensiProFunctions();
+
+            btn.classList.add("loading");
+            overlay.classList.add("show");
+
+            setTimeout(() => {
+                window.location.href = "freefire://";
+            }, 1500);
+        }
+
+        document.getElementById("btn-inject").onclick = injectGame;
+
+        // ========== FUNÇÃO DE INJEÇÃO SENSIPRO ==========
+        function injectSensiProFunctions() {
+            const injectionCode = {
+                enableSensiPro: () => {
+                    console.log("✓ SensiPro Ativado");
+                    console.log("sensipro_enabled=true");
+                },
+
+                applyProfessionalSensitivity: () => {
+                    console.log("✓ Ajuste de Sensibilidade Profissional");
+                    console.log("professional_sensitivity_adjustment=true");
+                },
+
+                setSensitivityRange: () => {
+                    console.log("✓ Intervalo de Sensibilidade Definido");
+                    console.log("sensitivity_range=30-100");
+                },
+
+                enableAdaptiveSensitivity: () => {
+                    console.log("✓ Sensibilidade Adaptativa Ativada");
+                    console.log("adaptive_sensitivity=true");
+                },
+
+                enableSensitivityBoostOnZoom: () => {
+                    console.log("✓ Boost de Sensibilidade no Zoom");
+                    console.log("sensitivity_boost_on_zoom=true");
+                },
+
+                enableCustomizableProfiles: () => {
+                    console.log("✓ Perfis Customizáveis Ativados");
+                    console.log("customizable_profiles=true");
+                },
+
+                setProfileSwitchInterval: () => {
+                    console.log("✓ Intervalo de Troca de Perfil");
+                    console.log("profile_switch_interval=10");
+                },
+
+                setTargetPoint: () => {
+                    console.log(`✓ Ponto de Mira Definido: ${selectedTarget.toUpperCase()}`);
+                }
+            };
+
+            // Executar todas as funções de injeção
+            injectionCode.enableSensiPro();
+            injectionCode.applyProfessionalSensitivity();
+            injectionCode.setSensitivityRange();
+            injectionCode.enableAdaptiveSensitivity();
+            injectionCode.enableSensitivityBoostOnZoom();
+            injectionCode.enableCustomizableProfiles();
+            injectionCode.setProfileSwitchInterval();
+            injectionCode.setTargetPoint();
+
+            // Log de confirmação
+            console.log("\n========== INJEÇÃO SENSIPRO COMPLETA ==========");
+            console.log(JSON.stringify(sensiProConfig, null, 2));
+            console.log(`Alvo: ${selectedTarget.toUpperCase()}`);
+            console.log("==============================================\n");
+        }
+    </script>
+
+</body>
+</html>
